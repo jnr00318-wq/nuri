@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 국제교류 수업 🐰 Korea × Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8EE;
+    --soft-yellow: #FFE87C;
+    --korea-red: #CD2E3A;
+    --colombia-yellow: #FCD116;
+    --colombia-blue: #003087;
+    --bunny-beige: #F5ECD7;
+    --bunny-brown: #3D2B1F;
+    --pink-soft: #FFD6D6;
+    --blue-soft: #D6E8FF;
+    --green-soft: #D6F5E3;
+    --purple-soft: #EAD6FF;
+    --orange-soft: #FFE4CC;
+    --mint-soft: #D6F5F0;
+    --stroke: #2D1F14;
+    --text-dark: #2D1F14;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── DOTS BG ─── */
+  .dots-bg {
+    background-image: radial-gradient(circle, #E8D5B7 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem 4rem;
+    position: relative;
+    background: var(--cream);
+    background-image: radial-gradient(circle, #E8D5B7 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    overflow: hidden;
+  }
+
+  /* floating shapes */
+  .floater {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatY 4s ease-in-out infinite;
+  }
+  .floater:nth-child(1) { width:80px; height:80px; background:#FFE87C; top:8%; left:5%; opacity:0.6; animation-delay:0s; }
+  .floater:nth-child(2) { width:50px; height:50px; background:#FFD6D6; top:15%; right:8%; opacity:0.7; animation-delay:0.8s; }
+  .floater:nth-child(3) { width:65px; height:65px; background:#D6E8FF; bottom:20%; left:8%; opacity:0.6; animation-delay:1.4s; }
+  .floater:nth-child(4) { width:45px; height:45px; background:#D6F5E3; bottom:25%; right:6%; opacity:0.7; animation-delay:0.5s; }
+  .floater:nth-child(5) { width:35px; height:35px; background:#EAD6FF; top:40%; left:3%; opacity:0.5; animation-delay:2s; }
+  .floater:nth-child(6) { width:55px; height:55px; background:#FFE4CC; top:35%; right:4%; opacity:0.5; animation-delay:1s; }
+
+  @keyframes floatY {
+    0%,100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-16px) rotate(5deg); }
+  }
+
+  /* ─── MIFFY SVG ─── */
+  .miffy-duo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    animation: bounceIn 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0) translateY(30px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .miffy-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    animation: floatY 3.5s ease-in-out infinite;
+  }
+  .miffy-wrap:nth-child(2) { animation-delay: 0.4s; }
+
+  .flag-svg {
+    width: 52px;
+    height: 34px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--stroke);
+    box-shadow: 3px 3px 0 var(--stroke);
+    flex-shrink: 0;
+  }
+
+  .country-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: var(--stroke);
+    color: var(--cream);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+  }
+
+  /* ─── TITLE ─── */
+  .hero-badge {
+    display: inline-block;
+    background: var(--korea-red);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 2;
+    border: 2px solid var(--stroke);
+    box-shadow: 3px 3px 0 var(--stroke);
+    animation: fadeInDown 0.6s 0.2s ease both;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity:0; transform:translateY(-16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 0.6s 0.35s ease both;
+    letter-spacing: -0.01em;
+  }
+
+  .title-ko {
+    display: block;
+    color: var(--korea-red);
+  }
+
+  .title-x {
+    display: inline-block;
+    background: var(--soft-yellow);
+    border: 3px solid var(--stroke);
+    border-radius: 12px;
+    padding: 0 0.4em;
+    font-size: 0.6em;
+    margin: 0.15em 0;
+    box-shadow: 4px 4px 0 var(--stroke);
+    color: var(--stroke);
+  }
+
+  .title-co {
+    display: block;
+    color: var(--colombia-blue);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #7A5C3E;
+    margin: 1.2rem 0 1.8rem;
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 0.6s 0.5s ease both;
+  }
+
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--white);
+    border: 2.5px solid var(--stroke);
+    border-radius: 100px;
+    padding: 0.6rem 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    box-shadow: 4px 4px 0 var(--stroke);
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 0.6s 0.6s ease both;
+  }
+
+  .date-star {
+    display: inline-block;
+    animation: spin 4s linear infinite;
+    font-size: 1.1rem;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── WAVE ─── */
+  .wave-wrap {
+    overflow: hidden;
+    line-height: 0;
+    margin-bottom: -1px;
+  }
+  .wave-wrap svg { display: block; width: 100%; }
+
+  /* ─── PADLET SECTION ─── */
+  .padlet-section {
+    background: var(--soft-yellow);
+    background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--stroke);
+    color: var(--cream);
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+
+  .section-heading {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 900;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #5A4020;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .padlet-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--white);
+    color: var(--stroke);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 3px solid var(--stroke);
+    box-shadow: 5px 5px 0 var(--stroke);
+    transition: all 0.18s ease;
+    letter-spacing: 0.02em;
+  }
+
+  .padlet-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--stroke);
+    background: var(--pink-soft);
+  }
+
+  .padlet-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--stroke);
+  }
+
+  /* ─── GROUPS SECTION ─── */
+  .groups-section {
+    background: var(--cream);
+    background-image: radial-gradient(circle, #E8D5B7 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    padding: 5rem 2rem;
+  }
+
+  .groups-inner { max-width: 1000px; margin: 0 auto; }
+
+  .groups-top {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .groups-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 440px) {
+    .groups-grid { grid-template-columns: 1fr; }
+  }
+
+  /* group card colors */
+  .gc-colors {
+    --gc1: #FFD6D6;
+    --gc2: #FFE87C;
+    --gc3: #D6E8FF;
+    --gc4: #FFE4CC;
+    --gc5: #D6F5E3;
+    --gc6: #EAD6FF;
+  }
+
+  .group-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+    border: 3px solid var(--stroke);
+    border-radius: 24px;
+    padding: 1.8rem 1.2rem 1.4rem;
+    background: var(--card-bg, #FFD6D6);
+    box-shadow: 6px 6px 0 var(--stroke);
+    transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .group-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 9px 9px 0 var(--stroke);
+  }
+
+  .group-card:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--stroke);
+  }
+
+  .group-card[data-group="1"] { --card-bg: #FFD6D6; }
+  .group-card[data-group="2"] { --card-bg: #FFF0A0; }
+  .group-card[data-group="3"] { --card-bg: #D6E8FF; }
+  .group-card[data-group="4"] { --card-bg: #FFE4CC; }
+  .group-card[data-group="5"] { --card-bg: #D6F5E3; }
+  .group-card[data-group="6"] { --card-bg: #EAD6FF; }
+
+  .card-miffy-wrap {
+    margin-bottom: 0.8rem;
+    animation: floatY 3s ease-in-out infinite;
+  }
+
+  .group-card:nth-child(2) .card-miffy-wrap { animation-delay: 0.3s; }
+  .group-card:nth-child(3) .card-miffy-wrap { animation-delay: 0.6s; }
+  .group-card:nth-child(4) .card-miffy-wrap { animation-delay: 0.9s; }
+  .group-card:nth-child(5) .card-miffy-wrap { animation-delay: 1.2s; }
+  .group-card:nth-child(6) .card-miffy-wrap { animation-delay: 1.5s; }
+
+  .card-num {
+    position: absolute;
+    top: 0.8rem;
+    right: 1rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    opacity: 0.25;
+    letter-spacing: 0.05em;
+  }
+
+  .card-badge {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: var(--stroke);
+    color: var(--cream);
+    border-radius: 100px;
+    padding: 0.25rem 0.8rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-meta {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7A5C3E;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--white);
+    border: 2px solid var(--stroke);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--stroke);
+    box-shadow: 3px 3px 0 var(--stroke);
+    transition: all 0.15s ease;
+  }
+
+  .group-card:hover .card-btn {
+    background: var(--soft-yellow);
+    box-shadow: 4px 4px 0 var(--stroke);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--stroke);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-miffy {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255,248,238,0.6);
+    line-height: 2;
+  }
+
+  .footer-text strong { color: var(--cream); font-weight: 900; }
+
+  /* ─── REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.on {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* heart bounce */
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    50% { transform: scale(0.95); }
+    75% { transform: scale(1.1); }
+  }
+
+  .heart { display: inline-block; animation: heartBeat 2s ease infinite; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- floating blobs -->
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+  <div class="floater"></div>
+
+  <!-- Miffy duo with flags -->
+  <div class="miffy-duo">
+
+    <!-- Korea miffy -->
+    <div class="miffy-wrap">
+      <!-- Korean flag SVG (정확한 사괘 배치) -->
+      <svg class="flag-svg" viewBox="0 0 52 34" xmlns="http://www.w3.org/2000/svg">
+        <rect width="52" height="34" fill="white"/>
+        <!-- 건괘 ☰ 좌상 (3실선) rotate(-45) around (10,7) -->
+        <g transform="translate(10,7) rotate(-45)">
+          <rect x="-7" y="-5.5" width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="-1.5" width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="2.5"  width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+        </g>
+        <!-- 이괘 ☲ 우상 (실선/단단/실선) rotate(45) around (42,7) -->
+        <g transform="translate(42,7) rotate(45)">
+          <rect x="-7" y="-5.5" width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="-1.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="-1.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="2.5"  width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+        </g>
+        <!-- 감괘 ☵ 좌하 (단단/실선/단단) rotate(45) around (10,27) -->
+        <g transform="translate(10,27) rotate(45)">
+          <rect x="-7" y="-5.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="-5.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="-1.5" width="14" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="2.5"  width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="2.5"  width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+        </g>
+        <!-- 곤괘 ☷ 우하 (3단선) rotate(-45) around (42,27) -->
+        <g transform="translate(42,27) rotate(-45)">
+          <rect x="-7" y="-5.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="-5.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="-1.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="-1.5" width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="-7" y="2.5"  width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+          <rect x="1.5" y="2.5"  width="5.5" height="2.2" rx="0.5" fill="#1a1a1a"/>
+        </g>
+        <!-- 태극 원 -->
+        <circle cx="26" cy="17" r="8" fill="#CD2E3A"/>
+        <path d="M26 9 A8 8 0 0 0 26 25 A4 4 0 0 0 26 17 A4 4 0 0 1 26 9 Z" fill="#003478"/>
+        <circle cx="26" cy="13" r="4" fill="#CD2E3A"/>
+        <circle cx="26" cy="21" r="4" fill="#003478"/>
+      </svg>
+
+      <!-- Korea Miffy -->
+      <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- ear left -->
+        <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFD6D6"/>
+        <!-- ear right -->
+        <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFD6D6"/>
+        <!-- head -->
+        <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <!-- eyes -->
+        <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+        <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+        <circle cx="41.2" cy="49" r="1" fill="white"/>
+        <circle cx="61.2" cy="49" r="1" fill="white"/>
+        <!-- X mouth -->
+        <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+        <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+        <!-- blush -->
+        <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+        <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+        <!-- body - hanbok style red -->
+        <rect x="22" y="75" width="56" height="38" rx="14" fill="#CD2E3A" stroke="#2D1F14" stroke-width="2.5"/>
+        <!-- collar -->
+        <path d="M38 75 Q50 88 62 75" fill="white" stroke="#2D1F14" stroke-width="1.5"/>
+        <!-- arms -->
+        <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <!-- legs -->
+        <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+      </svg>
+      <div class="country-label">🇰🇷 한국</div>
+    </div>
+
+    <!-- heart -->
+    <div style="font-size:2.5rem; margin-bottom:1rem;" class="heart">💕</div>
+
+    <!-- Colombia miffy -->
+    <div class="miffy-wrap">
+      <!-- Colombia flag SVG -->
+      <svg class="flag-svg" viewBox="0 0 52 34" xmlns="http://www.w3.org/2000/svg">
+        <rect width="52" height="34" fill="#FCD116"/>
+        <rect y="17" width="52" height="8.5" fill="#003087"/>
+        <rect y="25.5" width="52" height="8.5" fill="#CE1126"/>
+      </svg>
+
+      <!-- Colombia Miffy -->
+      <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+        <!-- ear left -->
+        <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFE4CC"/>
+        <!-- ear right -->
+        <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFE4CC"/>
+        <!-- head -->
+        <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+        <!-- eyes -->
+        <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+        <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+        <circle cx="41.2" cy="49" r="1" fill="white"/>
+        <circle cx="61.2" cy="49" r="1" fill="white"/>
+        <!-- X mouth -->
+        <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+        <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+        <!-- blush -->
+        <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFCC80" opacity="0.7"/>
+        <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFCC80" opacity="0.7"/>
+        <!-- body - Colombia yellow -->
+        <rect x="22" y="75" width="56" height="38" rx="14" fill="#FCD116" stroke="#2D1F14" stroke-width="2.5"/>
+        <!-- stripe blue -->
+        <rect x="22" y="88" width="56" height="10" fill="#003087" stroke="#2D1F14" stroke-width="0"/>
+        <!-- stripe red -->
+        <rect x="22" y="98" width="56" height="15" rx="0" fill="#CE1126"/>
+        <rect x="22" y="98" width="56" height="6" fill="#CE1126"/>
+        <!-- bottom round -->
+        <rect x="22" y="99" width="56" height="14" rx="14" fill="#CE1126" stroke="#2D1F14" stroke-width="2.5"/>
+        <!-- arms -->
+        <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <!-- legs -->
+        <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+        <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+      </svg>
+      <div class="country-label">🇨🇴 콜롬비아</div>
+    </div>
+  </div>
+
+  <div class="hero-badge">🌏 학부모 공개수업 · Open Class Day</div>
+
+  <h1 class="hero-title">
+    <span class="title-ko">KOREA</span>
+    <span class="title-x">×</span>
+    <span class="title-co">COLOMBIA</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    2026 국제학급교류 공개수업<br>
+    한국 × 콜롬비아 함께해요! 🐰🌸
+  </p>
+
+  <div class="date-pill">
+    <span class="date-star">✦</span>
+    <span>2026년 5월 20일 (수) &nbsp;·&nbsp; 학부모 공개수업</span>
+    <span class="date-star">✦</span>
+  </div>
+</section>
+
+<!-- WAVE -->
+<div class="wave-wrap" style="background:var(--cream);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60Z" fill="#FFE87C"/>
+  </svg>
+</div>
+
+<!-- PADLET SECTION -->
+<section class="padlet-section">
+  <div class="reveal">
+    <div class="section-eyebrow">📌 메인 사이트</div>
+    <h2 class="section-heading">국제학급교류<br>전체 현황 보기</h2>
+    <p class="section-sub">
+      한국 🇰🇷 × 콜롬비아 🇨🇴 학생들의<br>
+      교류 활동 전체를 패들렛에서 확인하세요!
+    </p>
+    <a href="https://padlet.com/yoomi0214/2026-international-exchange-class-_korea-colombia-kzu6z3sfi845smfd"
+       target="_blank" class="padlet-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+      </svg>
+      🐰 패들렛 메인 보드 열기
+    </a>
+  </div>
+</section>
+
+<!-- WAVE 2 -->
+<div class="wave-wrap" style="background:var(--soft-yellow);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60Z" fill="var(--cream)"/>
+  </svg>
+</div>
+
+<!-- GROUPS SECTION -->
+<section class="groups-section">
+  <div class="groups-inner">
+    <div class="groups-top reveal">
+      <div class="section-eyebrow">🐰 조별 발표</div>
+      <h2 class="section-heading">발표 자료 바로가기</h2>
+      <p class="section-sub">각 조를 클릭하면 발표 자료로 이동해요!</p>
+    </div>
+
+    <div class="groups-grid">
+
+      <!-- 1조 -->
+      <a class="group-card reveal" data-group="1"
+         href="https://www.canva.com/design/DAHITfdvCPY/olA71JlUeIQ3abPr_CU2Rg/edit"
+         target="_blank">
+        <div class="card-num">01</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFB3B3"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFB3B3"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#FFD6D6" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">1조</div>
+        <div class="card-title">1조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+      <!-- 2조 -->
+      <a class="group-card reveal" data-group="2"
+         href="https://www.canva.com/design/DAHITWAnqO4/EPzGjzaTZxAIkXM0dzG0HQ/edit"
+         target="_blank">
+        <div class="card-num">02</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFE699"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFE699"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFE699" opacity="0.9"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFE699" opacity="0.9"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#FFE87C" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">2조</div>
+        <div class="card-title">2조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+      <!-- 3조 -->
+      <a class="group-card reveal" data-group="3"
+         href="https://www.canva.com/design/DAHITQQnH1A/7qfdhYbKo4sLJLZ_SVvZXg/edit"
+         target="_blank">
+        <div class="card-num">03</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#A8C8FF"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#A8C8FF"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#A8C8FF" opacity="0.8"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#A8C8FF" opacity="0.8"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#D6E8FF" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">3조</div>
+        <div class="card-title">3조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+      <!-- 4조 -->
+      <a class="group-card reveal" data-group="4"
+         href="https://www.canva.com/design/DAHITTroCDI/NkePNsWtPDNGlrEBuwlzfQ/edit"
+         target="_blank">
+        <div class="card-num">04</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFCCAA"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFCCAA"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFCCAA" opacity="0.9"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFCCAA" opacity="0.9"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#FFE4CC" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">4조</div>
+        <div class="card-title">4조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+      <!-- 5조 -->
+      <a class="group-card reveal" data-group="5"
+         href="https://www.canva.com/design/DAHJDeHM_PI/haGz0nVgPNwb9fXAoREowQ/edit"
+         target="_blank">
+        <div class="card-num">05</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#A8E8C0"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#A8E8C0"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#A8E8C0" opacity="0.8"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#A8E8C0" opacity="0.8"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#D6F5E3" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">5조</div>
+        <div class="card-title">5조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+      <!-- 6조 -->
+      <a class="group-card reveal" data-group="6"
+         href="https://www.canva.com/design/DAHJDGtYp2I/nKgK7HXAvHNXm8s2Y3NdWw/edit"
+         target="_blank">
+        <div class="card-num">06</div>
+        <div class="card-miffy-wrap">
+          <svg width="70" height="80" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="32" cy="22" rx="5" ry="13" fill="#D4AAFF"/>
+            <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="68" cy="22" rx="5" ry="13" fill="#D4AAFF"/>
+            <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+            <circle cx="41.2" cy="49" r="1" fill="white"/>
+            <circle cx="61.2" cy="49" r="1" fill="white"/>
+            <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#D4AAFF" opacity="0.8"/>
+            <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#D4AAFF" opacity="0.8"/>
+            <rect x="22" y="75" width="56" height="38" rx="14" fill="#EAD6FF" stroke="#2D1F14" stroke-width="2.5"/>
+            <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="30" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+            <rect x="56" y="108" width="14" height="10" rx="5" fill="white" stroke="#2D1F14" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="card-badge">6조</div>
+        <div class="card-title">6조 발표</div>
+        <div class="card-meta">Canva Presentation</div>
+        <div class="card-btn">보러가기 →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER WAVE -->
+<div class="wave-wrap" style="background:var(--cream);">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="60">
+    <path d="M0,20 C360,60 1080,0 1440,20 L1440,60 L0,60Z" fill="#2D1F14"/>
+  </svg>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-miffy">
+    <!-- small footer miffy -->
+    <svg width="48" height="58" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFD6D6"/>
+      <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFD6D6"/>
+      <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+      <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+      <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+      <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+      <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFB3B3" opacity="0.7"/>
+      <rect x="22" y="75" width="56" height="38" rx="14" fill="#FFE87C" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#FAF8EE" stroke-width="2"/>
+      <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#FAF8EE" stroke-width="2"/>
+    </svg>
+
+    <span style="font-size:1.5rem;">🇰🇷 💕 🇨🇴</span>
+
+    <svg width="48" height="58" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="22" rx="9" ry="18" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="32" cy="22" rx="5" ry="13" fill="#FFE4CC"/>
+      <ellipse cx="68" cy="22" rx="9" ry="18" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="68" cy="22" rx="5" ry="13" fill="#FFE4CC"/>
+      <ellipse cx="50" cy="52" rx="28" ry="26" fill="white" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="40" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+      <ellipse cx="60" cy="50" rx="3" ry="3.5" fill="#2D1F14"/>
+      <line x1="46" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+      <line x1="54" y1="59" x2="50" y2="63" stroke="#2D1F14" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="35" cy="60" rx="5" ry="3.5" fill="#FFCCAA" opacity="0.7"/>
+      <ellipse cx="65" cy="60" rx="5" ry="3.5" fill="#FFCCAA" opacity="0.7"/>
+      <rect x="22" y="75" width="56" height="38" rx="14" fill="#FCD116" stroke="#FAF8EE" stroke-width="2.5"/>
+      <ellipse cx="15" cy="90" rx="9" ry="6" fill="white" stroke="#FAF8EE" stroke-width="2"/>
+      <ellipse cx="85" cy="90" rx="9" ry="6" fill="white" stroke="#FAF8EE" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="footer-text">
+    <strong>2026 국제학급교류 공개수업</strong><br>
+    Korea × Colombia International Exchange Class<br>
+    2026년 5월 20일 (수) · 학부모 공개수업 🐰🌸
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
